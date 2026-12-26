@@ -155,9 +155,9 @@ li[aria-current]:after,
 }
 @media (max-width: 580px) {
   .hero:before {
-    background-size: 170px;
-    background-position: right -38px top -6px;
-    mask-image: linear-gradient(black, transparent 49%);
+    background-size: min(36vw, 155px);
+    background-position: right -16px top -8px;
+    mask-image: linear-gradient(black, transparent 84px);
     opacity: 0.6;
   }
   .hero p {
@@ -165,7 +165,7 @@ li[aria-current]:after,
     font-size: 13px;
   }
   .hero h2 {
-    max-width: 78%;
+    max-width: 100%;
   }
   li {
     font-size: 11px;

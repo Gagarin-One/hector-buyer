@@ -67,7 +67,8 @@ export function Header({
             set("");
             ref.current?.showModal();
           }}
-          aria-label="Реквизиты покупателя"
+          aria-label={p.name + " — реквизиты покупателя"}
+          aria-haspopup="dialog"
         >
           <Building2 />
           <span>{p.name}</span>
