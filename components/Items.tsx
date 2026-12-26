@@ -1,3 +1,4 @@
+import { ShippingFilter, shippingLabel } from "./ShippingFilter";
 import { Panel } from "./Panel";
 import "./items.css";
 import { useState } from "react";
@@ -6,9 +7,11 @@ import { rub, type Snapshot } from "../domain/model";
 export function Items({ view: v }: { view: Snapshot }) {
   const [query, search] = useState("");
   const [pending, toggle] = useState(false);
+  const [eta, setEta] = useState("");
   const items = v.items.filter(
     (i) =>
       (!pending || !i.supplierName) &&
+      (!eta || shippingLabel(i.shippingEta) === eta) &&
       [i.clientName, i.supplierName, i.supplierSku]
         .join(" ")
         .toLowerCase()
@@ -26,6 +29,7 @@ export function Items({ view: v }: { view: Snapshot }) {
             В подборе <b>{v.pending}</b>
           </button>
         </div>
+        <ShippingFilter items={v.items} value={eta} onChange={setEta} />
         <label className="search">
           <Search />
           <input
@@ -101,9 +105,7 @@ export function Items({ view: v }: { view: Snapshot }) {
                   </td>
                   <td>
                     <em>Отгрузка после оплаты</em>
-                    {i.shippingEta
-                      ?.replace(" после оплаты", "")
-                      .replace("-", "–") || "Уточняется"}
+                    {shippingLabel(i.shippingEta)}
                   </td>
                 </>
               ) : (
@@ -121,6 +123,7 @@ export function Items({ view: v }: { view: Snapshot }) {
           <button
             onClick={() => {
               search("");
+              setEta("");
               toggle(false);
             }}
           >
