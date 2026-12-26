@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="230" viewBox="0 0 360 230">
+<defs>
+<linearGradient id="tube" x2="0" y2="1">
+<stop stop-color="#957352"/><stop offset=".18" stop-color="#ffe5bf"/><stop offset=".34" stop-color="#d1a572"/><stop offset=".76" stop-color="#815332"/><stop offset="1" stop-color="#392619"/>
+</linearGradient>
+<linearGradient id="rim" x2=".6" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="#b8845b"/></linearGradient>
+<linearGradient id="core" x2="0" y2="1"><stop stop-color="#291b13"/><stop offset="1" stop-color="#946643"/></linearGradient>
+<g id="pipe">
+<rect x="0" y="-34" width="350" height="68" fill="url(#tube)"/>
+<path d="M56 -34a19 34 0 0 1 0 68" stroke="#503320" stroke-width="4" fill="none"/>
+<path d="M51 -34a19 34 0 0 1 0 68" stroke="#fff0db" fill="none"/>
+<ellipse rx="21" ry="34" fill="url(#rim)"/><ellipse rx="17" ry="29" fill="url(#core)"/>
+</g></defs>
+<g transform="translate(52 140) rotate(-27)"><use href="#pipe"/><use href="#pipe" x="48" y="34"/><use href="#pipe" x="99" y="68"/><use href="#pipe" x="55" y="-28"/><use href="#pipe" x="106" y="5"/><use href="#pipe" x="112" y="-60"/></g></svg>

@@ -1,0 +1,118 @@
+header {
+  border-bottom: var(--line);
+  background: #1514128c;
+  backdrop-filter: blur(20px);
+  position: relative;
+  z-index: 2;
+}
+nav,
+nav strong,
+.demo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+nav {
+  min-height: 78px;
+  gap: 24px;
+}
+nav strong {
+  font-size: 24px;
+}
+.caption {
+  padding-left: 22px;
+  border-left: var(--line);
+  color: var(--muted);
+}
+.demo {
+  margin-left: auto;
+  position: relative;
+  padding: 10px 14px;
+  background: var(--veil);
+  border: var(--line);
+  border-radius: var(--small);
+  font-size: var(--label);
+}
+.demo select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+}
+.demo:hover,
+.company:hover {
+  color: var(--gold);
+}
+.company {
+  font-weight: 700;
+}
+.company svg:first-child {
+  box-sizing: content-box;
+  padding: 10px;
+  background: var(--tint);
+  border-radius: 50%;
+  color: var(--gold);
+}
+dialog {
+  background: #211e1a;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  border-radius: var(--radius);
+  width: min(440px, 92%);
+}
+dialog::backdrop {
+  background: #0009;
+  backdrop-filter: blur(6px);
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+dialog p {
+  margin-bottom: 20px;
+}
+dt {
+  font-size: var(--label);
+}
+dd {
+  margin: 2px 0 14px;
+  font-weight: 700;
+}
+@media (max-width: 980px) {
+  .caption {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  nav {
+    min-height: 68px;
+    gap: 8px;
+  }
+  nav strong {
+    font-size: 19px;
+    gap: 6px;
+  }
+  nav img {
+    width: 28px;
+    height: 28px;
+  }
+  .company span,
+  .company svg:last-child,
+  .demo svg:first-child {
+    display: none;
+  }
+  .demo {
+    padding: 9px 7px;
+    font-size: 12px;
+    gap: 2px;
+  }
+  .company svg:first-child {
+    padding: 8px;
+  }
+}
+@media (max-width: 359px) {
+  nav strong {
+    font-size: 0;
+    gap: 0;
+  }
+}
